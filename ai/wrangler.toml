@@ -1,0 +1,17 @@
+name = "kai-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# data.js is written for the browser, so "window" points to the global object here
+[define]
+window = "globalThis"
+
+[ai]
+binding = "AI"
+
+# 8 questions per minute for each visitor
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "4721"
+simple = { limit = 8, period = 60 }
